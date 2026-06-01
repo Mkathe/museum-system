@@ -7,9 +7,11 @@
 
             <h1 class="fw-bold mb-0">Exhibitions</h1>
 
+            @auth
             <a href="{{ route('museums.create') }}" class="btn btn-primary">
                 Add Exhibition
             </a>
+            @endauth
         </div>
 
         @if(session('success'))
@@ -64,6 +66,7 @@
                     <td>{{ $exhibition->date }}</td>
                     <td>{{ $exhibition->museum->name }}</td>
                     <td>
+                        @auth
                         <a href="{{ route('exhibitions.edit', $exhibition->id) }}" class="btn btn-warning btn-sm">
                             Edit
                         </a>
@@ -77,6 +80,9 @@
                                 Delete
                             </button>
                         </form>
+                        @else
+                            <span class="text-muted">Login required</span>
+                        @endauth
                     </td>
                 </tr>
             @endforeach
